@@ -1,28 +1,122 @@
-`Module 3`
-# Lab 1: Deploying Your Prototype
+# ❄️ Avalanche GenAI Streamlit App
 
-## Overview
-- In the course, under the section *"Deploying your Prototype"* section, watch the *"Lab 1: Deploying Your Prototype"* video for instructions on running the lab.
-- Use these files for app deployment: [`streamlit_app.py`](streamlit_app.py) and [`requirements.txt`](requirements.txt)
-- You have 2 methods of app deployment:
-  1. Deploying to Streamlit in Snowflake
-  2. Deploy to Streamlit Community Cloud
+An AI-powered customer review analytics dashboard built with Streamlit and Snowflake Cortex. Visualize sentiment trends and chat with your data using Claude 3.5 Sonnet — all powered by Snowflake's native AI capabilities.
 
-## Deploying to Streamlit in Snowflake
-- In the course watch the *"Deploying Your Prototype Internally on Snowflake"* video.
-- Follow step-by-step instructions in [Module 2 Lab 2](https://github.com/https-deeplearning-ai/fast-prototyping-of-genai-apps-with-streamlit/tree/main/M2/Lesson_02/Lab2).
-- To deploy, go to Snowsight's [Streamlit in Snowflake](https://app.snowflake.com/_deeplink/#/streamlit-apps).
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://snowflake-genai-app.streamlit.app)
 
-## Deploy to Streamlit Community Cloud
-- In the course, watch the *"Deploying to Streamlit Community Cloud"* video and also "Connecting Streamlit Community Cloud to Snowflake" video.
-- To deploy, go to [Streamlit Community Cloud](https://streamlit.io/cloud).
-- Once logged in, click on *"Create app"* in the top-right hand corner.
-- Click on *"Deploy a public app from GitHub"*.
-- Select the repo, branch, main file path, adjust the app URL (if needed).
-- Once the app is deployed, make sure to add the proper secrets information to connect to Snowflake as mentioned in the first bullet point. This is provided in this repo at [`.streamlit/secrets.toml`](.streamlit/secrets.toml). On a deployed app, click on the "Manage app" button on the bottom-right hand corner.
-  - Instead of using the actual password for the `password` parameter, it could be replaced by using a [programmatic access tokens (PAT)](https://docs.snowflake.com/en/user-guide/programmatic-access-tokens) for authentication.
-    - To ensure that the app can access Snowflake the [network policy](https://docs.snowflake.com/en/user-guide/programmatic-access-tokens#network-policy-requirements) should be in place.
-    - To do this, in Snowsight, click on your image profile in the lower left corner, then click on *"Settings"*.
-    - A new page appears, click on the *"Authentication"* tab, then in the *"Programmatic access tokens"* section, click on "Generate new token".
-    - Once the token has been generated, find the three dots, click on it, then click on *"Bypass requirements for network policy"*.
-    - Specify the duration and click on the blue "Grant access" button.
+---
+
+## 🚀 Features
+
+- **Sentiment Analysis Dashboard** — Visualize average sentiment scores across all products
+- **Product Filtering** — Drill down into reviews for any individual product
+- **Sentiment Distribution Charts** — Understand the spread of customer sentiment
+- **AI Chatbot** — Ask natural language questions about your review data, powered by Claude 3.5 Sonnet via Snowflake Cortex
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | Streamlit |
+| Data Warehouse | Snowflake |
+| AI / LLM | Snowflake Cortex + Claude 3.5 Sonnet |
+| Language | Python 3.11 |
+| Deployment | Streamlit Community Cloud |
+
+---
+
+## 📁 Project Structure
+
+```
+snowflake-genai-app/
+├── streamlit_app.py        # Main application
+├── requirements.txt        # Python dependencies
+├── .gitignore              # Excludes secrets and .env
+└── .streamlit/
+    └── secrets.toml        # Local only — never commit this!
+```
+
+---
+
+## ⚙️ Setup & Deployment
+
+### Prerequisites
+- A Snowflake account with Cortex enabled
+- A `REVIEWS_WITH_SENTIMENT` table/view in Snowflake
+- A [Streamlit Community Cloud](https://share.streamlit.io) account
+
+### Local Development
+
+**1. Clone the repo:**
+```bash
+git clone https://github.com/tnmypthk/snowflake-genai-app.git
+cd snowflake-genai-app
+```
+
+**2. Install dependencies:**
+```bash
+pip install -r requirements.txt
+```
+
+**3. Create `.streamlit/secrets.toml`:**
+```toml
+[connections.snowflake]
+account = "your-account-identifier"
+user = "your-username"
+password = "your-password"
+role = "your-role"
+warehouse = "your-warehouse"
+database = "your-database"
+schema = "your-schema"
+```
+
+**4. Run the app:**
+```bash
+streamlit run streamlit_app.py
+```
+
+### Deploy to Streamlit Community Cloud
+
+1. Push your code to GitHub (without `secrets.toml`)
+2. Go to [share.streamlit.io](https://share.streamlit.io) → **New app**
+3. Select repo `tnmypthk/snowflake-genai-app`, branch `main`, file `streamlit_app.py`
+4. Under **Advanced settings**, paste your Snowflake credentials in the same `secrets.toml` format
+5. Click **Deploy**
+
+---
+
+## 💬 Example Chatbot Questions
+
+Once deployed, try asking:
+
+- *"Which product has the most negative reviews?"*
+- *"What are the most common customer complaints?"*
+- *"Is there a correlation between shipping time and sentiment score?"*
+- *"What are the top 3 things we should improve based on customer feedback?"*
+- *"Summarize reviews for [product name]"*
+
+---
+
+## 📦 Dependencies
+
+```
+streamlit[snowflake]
+matplotlib
+pandas
+```
+
+---
+
+## 🔒 Security Notes
+
+- Never commit `.env` or `.streamlit/secrets.toml` to GitHub
+- Both files are excluded via `.gitignore`
+- Snowflake credentials for production are managed via Streamlit Community Cloud's secrets manager
+
+---
+
+## 📄 License
+
+MIT License — feel free to use and adapt this project.
